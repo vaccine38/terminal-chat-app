@@ -7,6 +7,7 @@
   --terminal-dim: #111111;
   --terminal-border: #1f1f1f;
   --terminal-muted: #444444;
+  --accent: #00ff41; /* fallback; overridden per mode via inline style */
 }
 
 @theme inline {
@@ -62,7 +63,7 @@ body {
 .terminal-scroll::-webkit-scrollbar { width: 6px; }
 .terminal-scroll::-webkit-scrollbar-track { background: var(--background); }
 .terminal-scroll::-webkit-scrollbar-thumb { background: var(--terminal-muted); }
-.terminal-scroll::-webkit-scrollbar-thumb:hover { background: var(--terminal-accent); }
+.terminal-scroll::-webkit-scrollbar-thumb:hover { background: var(--accent); }
 .terminal-scroll {
   scrollbar-width: thin;
   scrollbar-color: var(--terminal-muted) var(--background);
@@ -76,8 +77,8 @@ body {
 }
 
 @keyframes glow-pulse {
-  0%, 100% { text-shadow: 0 0 4px rgba(0, 255, 65, 0.4); }
-  50%       { text-shadow: 0 0 12px rgba(0, 255, 65, 0.9), 0 0 24px rgba(0, 255, 65, 0.4); }
+  0%, 100% { text-shadow: 0 0 4px color-mix(in srgb, var(--accent) 40%, transparent); }
+  50%       { text-shadow: 0 0 12px color-mix(in srgb, var(--accent) 90%, transparent), 0 0 24px color-mix(in srgb, var(--accent) 40%, transparent); }
 }
 
 .processing-text {
@@ -95,11 +96,20 @@ body {
   content: '';
   display: block;
   height: 100%;
-  background: var(--terminal-accent);
+  background: var(--accent);
   transform-origin: left;
   animation: progress-fill 1.6s ease-in-out infinite;
 }
 
 /* Terminal input */
-.terminal-input { caret-color: var(--terminal-accent); }
+.terminal-input { caret-color: var(--accent); }
 .terminal-input::placeholder { color: var(--terminal-muted); }
+
+/* Mode tab active glow */
+@keyframes tab-active-pulse {
+  0%, 100% { box-shadow: 0 0 4px color-mix(in srgb, var(--accent) 30%, transparent); }
+  50%       { box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 70%, transparent); }
+}
+.tab-active {
+  animation: tab-active-pulse 2.5s ease-in-out infinite;
+}
